@@ -1,0 +1,218 @@
+<mvc:View
+    controllerName="com.wel.issuetoworkorder.controller.Batch"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:mvc="sap.ui.core.mvc">
+        <semantic:SemanticPage
+            id="batch"
+            showFooter="true"
+            preserveHeaderStateOnScroll="true"
+            toggleHeaderOnTitleClick="false">
+            <semantic:titleHeading>
+                <Title
+                    id="batchTitle"
+                    text="{i18n>XLBL_BATCH_HEADER_TITLE}"
+                    level="H2"/>
+            </semantic:titleHeading>
+            <semantic:headerContent>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_WORK_ORDER}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idBatchOrderNo"/>
+                </l:HorizontalLayout>
+            </VBox>
+             <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_MATERIAL}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idBatchMaterialNo"/>
+                </l:HorizontalLayout>
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_DESC}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idBatchDesc"/>
+                </l:HorizontalLayout>
+            </VBox>
+            </semantic:headerContent>
+        <semantic:content>
+            <Table
+                id="idSplitItemsTable" 
+                inset="false" 
+                growing="false" 
+                noDataText="No Data"
+                growingThreshold="10"
+                items="{ path: 'splitItemJSON>/result'}">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title id="woItemTitle" text="{i18n>XLBL_BATCH_TABLE_TITLE}" level="H2"/>
+                            <ToolbarSpacer/>
+                            <SearchField id="searchField" placeholder="Search" liveChange="onSearchSplitItem" width="auto"></SearchField>
+                            <Button
+                                id="id_copyBatchButon"
+                                visible="false"
+                                type="Emphasized"
+                                text="{i18n>copyBatch}" 
+                                tooltip="Replicate the batch from first item to all line items"
+                                press="onCopyBatchPress" />
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column 
+                        width="5rem" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_ITEM}"/>
+                    </Column>
+                    <Column 
+                        width="5rem" 
+                        minScreenWidth="Desktop" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_ACTIVITY}"/>
+                    </Column>
+                    <Column 
+                        width="5rem" 
+                        minScreenWidth="Desktop" 
+                        demandPopin="true" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_RECIPIENT}"/>
+                    </Column>
+                    <Column 
+                        width="5rem" 
+                        minScreenWidth="" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_REQ_QTY}"/>
+                    </Column>
+                    <!-- <Column 
+                        width="5rem" 
+                        minScreenWidth="" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_ISSUE_QTY}"/>
+                    </Column> -->
+                    <Column 
+                        width="5rem" 
+                        minScreenWidth="Tablet" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_UNIT}"/>
+                    </Column>
+                    <Column 
+                        width="8rem" 
+                        minScreenWidth="Tablet" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_QTY}"/>
+                    </Column>
+                    <Column 
+                        width="8rem" 
+                        minScreenWidth="Tablet" 
+                        demandPopin="true" 
+                        hAlign="Center" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_BATCH}"/>
+                    </Column>
+                    
+                </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <ObjectIdentifier title="{path:'splitItemJSON>Itemno'}" text=""/>
+                                    <Text text="{path:'splitItemJSON>Activity'}"/>
+                                    <Text text="{path:'splitItemJSON>Recipient'}"/>
+                                    <!-- <Text text="{path:'splitItemJSON>ShortText'}"/>commmenting temporarily -->
+                                    <Text text="{path:'splitItemJSON>RequiredQuantity'}"/>
+                                    <!-- <Text text="{path:'splitItemJSON>Issuedquantity'}"/> -->
+                                    <Text text="{path:'splitItemJSON>Uom'}"/>
+                                    <Input 
+                                        id="id_postQtyInput" 
+                                        value="{path:'splitItemJSON>Postingquantity'}" 
+                                        type="Number" 
+                                        width="7rem" 
+                                        class="input_css" 
+                                        liveChange="onChangeOfPostQty"
+                                        showClearIcon="true"
+                                        />
+                                    <Input 
+                                        id="id_batchInput" 
+                                        value="{splitItemJSON>Batchno}" 
+                                        type="Text" 
+                                        width="7rem" 
+                                        class="input_css" 
+                                        liveChange="onChangeOfBatchValue" 
+                                        visible="{=${splitItemJSON>ItemType} !== 'STOCK'}"
+                                        showClearIcon="true"
+                                        />
+                                </cells>                                                                                                                                            
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+           
+        </semantic:content>
+
+        <semantic:closeAction>
+            <semantic:CloseAction
+                    id="XLBL_CLOSE_COL"
+                    press=".onCloseDetailPress"/>
+        </semantic:closeAction>
+
+        <semantic:fullScreenAction>
+            <semantic:FullScreenAction
+                    id="enterFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/endColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:fullScreenAction>
+        <semantic:exitFullScreenAction>
+            <semantic:ExitFullScreenAction
+                    id="exitFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/endColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:exitFullScreenAction>
+
+         <semantic:positiveAction>
+            <semantic:PositiveAction id="id_saveBacth" text="{i18n>XLBL_SAVE}" press="onSaveSplitItems"/>
+        </semantic:positiveAction>
+
+        <semantic:negativeAction>
+            <semantic:NegativeAction id="id_resetBatch" text="{i18n>XLBL_CANCEL}" press="onCancelSplitItem"/>
+        </semantic:negativeAction>
+    </semantic:SemanticPage>
+</mvc:View>

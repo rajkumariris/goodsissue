@@ -1,0 +1,216 @@
+<mvc:View
+    controllerName="com.wel.issuetoworkorder.controller.Serial"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:ndc="sap.ndc">
+        <semantic:SemanticPage
+            id="batch"
+            showFooter="true"
+            preserveHeaderStateOnScroll="true"
+            toggleHeaderOnTitleClick="false">
+            <semantic:titleHeading>
+                <Title
+                    id="serialTitle"
+                    text="{i18n>XLBL_SERIAL_HEADER}"
+                    level="H2"/>
+            </semantic:titleHeading>
+
+            <semantic:headerContent>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_ITEM}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idSerialItemNo"/>
+                </l:HorizontalLayout>
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_MATERIAL}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idSerialMatNo"/>
+                </l:HorizontalLayout>
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_DESC}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idSerialDesc"/>
+                </l:HorizontalLayout>
+            </VBox>
+            </semantic:headerContent>
+        <semantic:content>
+         <VBox>
+            <Table
+                id="idSerialItemTable" 
+                inset="false" 
+                growing="false" 
+                noDataText="No Data"
+                growingThreshold="10"
+                items="{ path: 'serialItemJSON>/result'}">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title id="serialTableTitle" text="{i18n>XLBL_SERIAL_TABLE_TITLE}" level="H2"/>
+                            <ToolbarSpacer/>
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column 
+                        width="5rem" 
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_SUB_ITEM_NO}"/>
+                    </Column>
+                   
+                    <Column 
+                        width="8rem" 
+                        hAlign="Center"
+                        popinDisplay="Inline">
+                        <Text text="{i18n>XLBL_SERIAL}"/>
+                    </Column>
+                    
+                </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <ObjectIdentifier title="{serialItemJSON>Subitemno}"/>
+                                    <Input  value="{serialItemJSON>Serialno}"
+                                        class="input_css"
+                                        maxLength="18"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+            </Table>
+            <VBox
+                    width="100%"
+                    id="idSmartVBox"
+                    justifyContent="Center"
+                >
+                    <MessageStrip
+				text="The end value of the serial number range is automatically determined based on the start value and posting quantity."
+				type="Information"
+				showIcon="true"
+				class="sapUiMediumMarginBottom"               
+                >
+			</MessageStrip>                    
+                    <l:HorizontalLayout id="idStartHBox">
+                        <Label
+                            id="idStartLabel"
+                            text="Start Serial No."
+                            width="8em"
+                            labelFor="idStartSerialInput"
+                            class="sapUiTinyMarginTop"
+                        />
+                        <Text
+                            id="idStartColon"
+                            text=":"
+                            width="0.5em"
+                            class="sapUiTinyMarginTop"
+                        />
+                        <Input
+                            id="idStartSerialInput"
+                            width="15em"
+                            value="{oSmartMeterSerialModel>/SerialStart}"
+                            showValueHelp="false"
+                            valueHelpIconSrc="sap-icon://bar-code"
+                            valueHelpRequest="onInputValueHelpRequest"
+                            class="input_css sapUiTinyMarginEnd"
+                            change="onSerialStartInputChange"
+                        />
+                        <ndc:BarcodeScannerButton
+                            id="idBarcodeScannerButton"
+                            scanSuccess="onScanSuccess"
+			                scanFail="onScanError"
+                        />
+                    </l:HorizontalLayout>
+
+                    <!-- Spacer -->
+                    <l:HorizontalLayout height="0.5rem" />
+
+                    <!-- Second Row: "End" Label -->
+                    <l:HorizontalLayout id="idEndHBox">
+                        <Label
+                            id="idEndLabel"
+                            text="End Serial No."
+                            width="8em"
+                            labelFor="idEndSerialInput"
+                            class="sapUiTinyMarginTop"
+                        />
+                        <Text
+                            id="idEndColon"
+                            text=":"
+                            width="0.5em"
+                            class="sapUiTinyMarginTop"
+                        />
+                        <Input
+                            id="idEndSerialInput"
+                            width="15em"
+                            value="{oSmartMeterSerialModel>/SerialEnd}"
+                            showValueHelp="false"
+                            valueHelpIconSrc="sap-icon://bar-code"
+                            valueHelpRequest="onInputValueHelpRequest"
+                            editable="false"
+                            class="input_css"
+                        />
+                    </l:HorizontalLayout>
+                </VBox>
+         </VBox>   
+        </semantic:content>
+
+        <semantic:closeAction>
+            <semantic:CloseAction
+                    id="XLBL_CLOSE_COL"
+                    press=".onCloseSerialPress"/>
+        </semantic:closeAction>
+
+        <semantic:fullScreenAction>
+            <semantic:FullScreenAction
+                    id="enterFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/endColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:fullScreenAction>
+        <semantic:exitFullScreenAction>
+            <semantic:ExitFullScreenAction
+                    id="exitFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/endColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:exitFullScreenAction>
+
+         <semantic:positiveAction>
+            <semantic:PositiveAction id="id_saveBacth" text="{i18n>XLBL_SAVE}" press="onSaveSerialItems"/>
+        </semantic:positiveAction>
+
+        <semantic:negativeAction>
+            <semantic:NegativeAction id="id_resetBatch" text="{i18n>XLBL_CANCEL}" press="onCancelSerialItems"/>
+        </semantic:negativeAction>
+    </semantic:SemanticPage>
+</mvc:View>

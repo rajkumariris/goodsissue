@@ -1,0 +1,339 @@
+<mvc:View
+    controllerName="com.wel.issuetoworkorder.controller.Detail"
+    xmlns="sap.m"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:SemanticPage
+        id="detailPage"
+        busy="{detailView>/busy}"
+        busyIndicatorDelay="{detailView>/delay}"
+        preserveHeaderStateOnScroll="false"
+        showFooter="true">
+        <semantic:titleHeading>
+            <Title
+                id="idOrderDesc"
+                title="{i18n>XLBL_DETAIL_HEADER_TITLE}"
+                level="H2"/>
+        </semantic:titleHeading>
+        <semantic:headerContent>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_WORK_ORDER}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"></Text>
+
+                    <Text 
+                        id="idOrderNo"/>
+                </l:HorizontalLayout>
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginTop sapUiSizeCompact">
+                <l:HorizontalLayout >
+                    <Label
+                        class="sapUiTinyMarginTop"
+                        text="{i18n>XLBL_PICK_NO}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiTinyMarginTop sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"/>
+
+                    <ComboBox
+                        id="id_pickUserCombo"
+                        selectionChange="onChangePickUserSelection"
+                        placeholder="Select Pick Number..."
+				        showSecondaryValues= "true"
+                        items="{
+                            path: 'pickUserJSON>/result'
+                        }"
+                        class="input_css">
+				        <core:ListItem 
+                            key="{pickUserJSON>pickNo}" 
+                            text="{pickUserJSON>pickNo} - {pickUserJSON>pickUser}"/>
+			        </ComboBox>
+                    
+                </l:HorizontalLayout >
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginTop sapUiSizeCompact">
+                <l:HorizontalLayout >
+                    <Label
+                        text="{i18n>XLBL_REQUESTOR}"
+                        width="8em"/>
+                    <Text
+                        class="sapUiSmallMarginEnd"
+                        text=":"
+                        width=".1em"/>
+                                    
+                    <Text id="id_Requestor"/>
+                </l:HorizontalLayout >
+            </VBox>
+            <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="{i18n>XLBL_WO_STATUS}"
+                        width="8em"/>
+
+                        <Text
+                            class="sapUiSmallMarginEnd"
+                            text=":"
+                            width=".1em"/>
+
+                        <Text id="idStatus"/>
+                </l:HorizontalLayout >
+            </VBox>
+            <!-- ADDED INPUTBOX AND BUTTON JUST TO CHECK SERIAL UI-->
+            <!-- <VBox
+                justifyContent="Center"
+                class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+                <l:HorizontalLayout>
+                    <Label
+                        text="Serial Posting Qty."
+                        width="8em"/>
+
+                        <Text
+                            class="sapUiSmallMarginEnd"
+                            text=":"
+                            width=".1em"/>
+
+                        <Input id="idPostQty" type="Number"/>
+
+                        <Button text="SERIAL" press="navigateToSerialPage"/>
+                </l:HorizontalLayout >
+            </VBox> -->
+        </semantic:headerContent>
+        <semantic:content>
+        <Table 
+                        id="idWOItemTable" 
+                        inset="false" 
+                        growing="true" 
+                        noDataText="Work order Item is not available."
+                        growingThreshold="2000"
+                        items="{ path: 'globalSplitItemModel>/result',
+                                 sorter: { path: 'StorageBin'}
+                               }">
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <content>
+                                    <Title id="woItemTitle" text="{i18n>XLBL_WO_ITEM_TITLE}" level="H2"/>
+                                    <ToolbarSpacer/>
+                                    <SearchField id="searchField" placeholder="Search" liveChange="onSearchWOItemTable" width="auto"></SearchField>
+                                </content>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+
+                            <Column 
+                                width="4rem" 
+                                 hAlign="Center" 
+                                demandPopin="false"
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_MATERIAL}"/>
+                            </Column>
+
+                             <Column 
+                                width="4rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_ACTIVITY}"/>
+                            </Column>
+
+                            <Column 
+                                width="11rem" 
+                                demandPopin="true"
+                                minScreenWidth="Desktop"
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_DESC}"/>
+                            </Column>
+
+                              <Column 
+                                hAlign="Center"
+                                width="5rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_RECIPIENT}"/>
+                            </Column>
+
+                            <Column 
+                                width="4rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Begin" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_BIN}"/>
+                            </Column>
+                            <Column 
+                                width="5rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Begin" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_StockOnHand}"/>
+                            </Column>
+                            <Column 
+                                width="5rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_REQ_QTY}"/>
+                            </Column>
+                            <Column 
+                                width="3rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_UNIT}"/>
+                            </Column>
+                            <!-- <Column 
+                                width="4rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_ISSUE_QTY}"/>
+                            </Column> -->
+                        
+                            <Column 
+                                width="4rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_QTY}"/>
+                            </Column>
+
+                            <Column 
+                                width="6rem" 
+                                minScreenWidth="Tablet" 
+                                demandPopin="true" 
+                                hAlign="Center" 
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_BATCH}"/>
+                            </Column>
+
+                            <Column 
+                                width="4rem" 
+                                hAlign="Center"
+                                demandPopin="false"
+                                popinDisplay="Inline">
+                                <Text text="{i18n>XLBL_ACTION}"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem 
+                                visible="{path:'globalSplitItemModel>isShowInList'}">
+                                <cells>
+                                    <ObjectIdentifier 
+                                        title="{path:'globalSplitItemModel>Materialno'}" 
+                                        text=""/>
+                                    <Text 
+                                        text="{path:'globalSplitItemModel>Activity'}"/>
+                                    <Text 
+                                        text="{path:'globalSplitItemModel>ShortText'}"/>
+                                    <ObjectStatus 
+                                    	inverted="{=${globalSplitItemModel>IsSplit} === 'X'? true: false}"
+                                        text="{path:'globalSplitItemModel>Recipient'}"
+                                        state="{=${globalSplitItemModel>IsSplit} === 'X'? 'Information':'None'}"
+                                        tooltip="{path:'globalSplitItemModel>RecipientListStr'}"/>   
+                                     <Text 
+                                        id="id_bin" 
+                                        text="{path:'globalSplitItemModel>StorageBin'}"/> 
+                                    <Text 
+                                        text="{path:'globalSplitItemModel>StockAvailable'}"/>
+
+                                    <Text 
+                                        id="id_recievedQty" 
+                                        text="{path:'globalSplitItemModel>RequiredQuantity'}"/>
+                                    <Text 
+                                        id="id_uom" 
+                                        text="{path:'globalSplitItemModel>Uom'}"/>
+                                    <!-- <Text 
+                                        id="id_issuedQty" 
+                                        text="{path:'globalSplitItemModel>Issuedquantity'}"/> -->
+                                    <Input 
+                                        id="id_postingQty" 
+                                        value="{globalSplitItemModel>Postingquantity}" 
+                                        enabled="{globalSplitItemModel>ShowPostQtyFlag}" 
+                                        type="Number" 
+                                        width="4rem" 
+                                        class="input_css" 
+                                        liveChange="onChangeOfPostingQty"/>
+                                    <Input 
+                                        id="id_batch" 
+                                        value="{globalSplitItemModel>Batchno}" 
+                                        type="Text" 
+                                        enabled="{globalSplitItemModel>ShowBatchFlag}"
+                                        width="6rem" 
+                                        class="input_css" 
+                                        liveChange="onChangeOfBatchValue"/>
+                                    <Button id="id_ActionButton" 
+                                            class="itemTypeButton" 
+                                            text="{globalSplitItemModel>ItemType}" 
+                                            enabled="{globalSplitItemModel>ShowActionFlag}" 
+                                            type="{globalSplitItemModel>ButtonType}" 
+                                            press="handleActionButtonPress">
+                                     <!-- <customData>
+                                            <core:CustomData
+                                                xmlns:core="sap.ui.core"
+                                                key="actionColorCode"
+                                                value="{path:'globalSplitItemModel>ItemType'}"
+								                writeToDom="true"/>
+							                </customData> -->
+                                    </Button>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+        </semantic:content>
+
+        <!--Semantic ShareMenu Buttons-->
+
+        <semantic:closeAction>
+            <semantic:CloseAction
+                    id="XLBL_CLOSE_COL"
+                    press=".onCancelDetailPage"/>
+        </semantic:closeAction>
+
+        <semantic:fullScreenAction>
+            <semantic:FullScreenAction
+                    id="enterFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:fullScreenAction>
+        <semantic:exitFullScreenAction>
+            <semantic:ExitFullScreenAction
+                    id="exitFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:exitFullScreenAction>
+
+        <semantic:positiveAction>
+            <semantic:PositiveAction id="id_savewo" text="{i18n>XLBL_POST}" press="onPostWorkOrder"/>
+        </semantic:positiveAction>
+
+        <semantic:negativeAction>
+            <semantic:NegativeAction id="id_reset" text="{i18n>XLBL_CANCEL}" press="onCancelDetailPage"/>
+        </semantic:negativeAction>
+
+    </semantic:SemanticPage>
+
+</mvc:View>

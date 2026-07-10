@@ -1,0 +1,1 @@
+sap.ui.define([],function(){"use strict";return{currencyValue:function(r){if(!r){return""}return parseFloat(r).toFixed(2)},orderStatusFormat:function(r){if(r==="REL"){return"Success"}else{return"Warning"}}}});

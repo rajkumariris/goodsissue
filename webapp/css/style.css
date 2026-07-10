@@ -1,0 +1,43 @@
+.approvedStatusColor {
+    position: relative;
+    color: #2b7c2b;
+}
+
+.inProgressStatusColor {
+    position: relative;
+    color: #e78c07;
+}
+
+.input_css>div {
+    border-color: #9ecaed  !important;
+    box-shadow: 0 0 10px #9ecaed !important;
+    border-radius: 5px  !important;
+}
+
+.itemTypeButton[data-actionColorCode='BATCH'] .sapMBtnInner{
+    background-color: #2B7D2B !important;
+    border-color: #2B7D2B !important;
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+.itemTypeButton[data-actionColorCode='LABEL'] .sapMBtnInner{
+    background-color: #427cac !important;
+    border-color: #427cac !important;
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+.itemTypeButton[data-actionColorCode='STOCK'] .sapMBtnInner{
+    background-color: #5E696E !important;
+    border-color: #5E696E !important;
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+.itemTypeButton[data-actionColorCode='SERIAL'] .sapMBtnInner{
+    background-color: #E78C07 !important;
+    border-color: #E78C07 !important;
+    background-image: none !important;
+    text-shadow: none !important;
+}

@@ -1,0 +1,95 @@
+<mvc:View
+    controllerName="com.wel.issuetoworkorder.controller.Master"
+    xmlns="sap.m"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:SemanticPage
+        id="listPage"
+        preserveHeaderStateOnScroll="true"
+        toggleHeaderOnTitleClick="false">
+        <semantic:titleHeading>
+            <Title
+                id="listPageTitle"
+                text="{listView>/title}"
+                level="H2"/>
+        </semantic:titleHeading>
+        <semantic:content>
+            <!-- For client side filtering add this to the items attribute: parameters: {operationMode: 'Client'}}" -->
+            <List
+                id="workOrderList"
+                width="auto"
+                class="sapFDynamicPageAlignContent"
+                items="{
+                path: 'WorkOrderSetJSON>/result'
+                }"
+                busyIndicatorDelay="{listView>/delay}"
+                noDataText="{listView>/noDataText}"
+                mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}"
+                growing="true"
+                growingScrollToLoad="true"
+                updateFinished=".onUpdateFinished"
+                selectionChange=".onSelectionChange">
+
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <SearchField
+                            id="searchField"
+                            showRefreshButton="false"
+                            tooltip="{i18n>XLBL_SEARCH_TOOLTIP}"
+                            liveChange="onWorkOrderSearch"
+                            width="auto">
+                            <layoutData>
+                                <OverflowToolbarLayoutData
+                                    minWidth="150px"
+                                    maxWidth="240px"
+                                    shrinkable="true"
+                                    priority="NeverOverflow"/>
+                            </layoutData>
+                        </SearchField>
+                        <ToolbarSpacer/>
+                        <Button
+                            id="sortButton"
+                            tooltip="Sort By Orderno"
+                            press="onSortOrderNumber"
+                            icon="sap-icon://sort"
+                            type="Transparent"/>
+
+                    </OverflowToolbar>
+                </headerToolbar>
+                <items>
+                    <ObjectListItem
+                        type="Navigation" 
+                        press="onSelectionChange" 
+                        title="{WorkOrderSetJSON>PickListStr}" 
+                        number="{WorkOrderSetJSON>OrderNo}"
+                        numberState="{path: 'WorkOrderSetJSON>OrderStatus',formatter:'.formatter.orderStatusFormat'}">
+                        <firstStatus>
+                            <ObjectStatus text="{path: 'WorkOrderSetJSON>Requestor'}" />
+                        </firstStatus>
+                        <attributes>
+                            <ObjectAttribute text="{WorkOrderSetJSON>OrderDesc}"/>
+                        </attributes>
+                    </ObjectListItem>
+
+                        <!--testing  custom list item -->
+                        <!-- <CustomListItem type="Navigation">
+                            <HBox>
+                                <VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" >
+                                    <Title text="{path: 'WorkOrderSetJSON>OrderDesc'}"/>
+                                    <ObjectStatus text="{path: 'WorkOrderSetJSON>Requestor'}" />
+                                </VBox>
+                                    <ObjectStatus text="{WorkOrderSetJSON>OrderNo}" state="{path: 'WorkOrderSetJSON>OrderStatus',formatter:'.formatter.orderStatusFormat'}" />                                
+                            </HBox>
+
+                            <HBox>
+                                <VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" >
+                                    <ObjectAttribute text="{WorkOrderSetJSON>PickListStr}"/>
+                                </VBox>
+                            </HBox>
+                        </CustomListItem> -->
+                </items>
+            </List>
+        </semantic:content>
+    </semantic:SemanticPage>
+</mvc:View>

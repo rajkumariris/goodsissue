@@ -1,0 +1,13 @@
+<mvc:View
+    controllerName="com.wel.issuetoworkorder.controller.NotFound"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <MessagePage
+        id="page"
+        title="{i18n>XLBL_NOT_FOUND_TITLE}"
+        text="{i18n>XLBL_NOTFOUND_TXT}"
+        icon="sap-icon://document">
+    </MessagePage>
+
+</mvc:View>
